@@ -16,7 +16,8 @@ Archived version of this repository: *[Zenodo DOI]*.
 | `heatmap_variantes_rdxA.py` | Figure 2: amino-acid variant map of the 20 variable codons with average-linkage clustering |
 | `extraer_ventana79_rdxA_v2.py` | Writes the alignment of the 79 codons (237 nt) complete in all 17 sequences of scenario A |
 | `red_haplotipos_rdxA.py` | Figure 5: minimum spanning network of haplotypes and haplotype diversity |
-| `recombinacion_rdxA.py` | PHI-like, four-gamete (Rm) and maximum chi-square tests. Requires `phi_rdxA.py` (not yet in this release) |
+| `recombinacion_rdxA.py` | PHI-like, four-gamete (Rm) and maximum chi-square tests |
+| `phi_rdxA.py` | Helper functions of the recombination script (reconstructed; see Step 5) |
 | `data/HPL.fasta` | CDS of hpl_HPB8_592 (numbering template and reference) |
 | `data/REFS_9.fasta` | KEGG reference CDSs: hpb, hpd, hpv, hhm, hsh, hail, hga, hgs (hpl is read from `HPL.fasta`) |
 | `data/guerrero_16_crudo.fasta` | Raw reverse reads of the 16 Guerrero isolates |
@@ -79,10 +80,10 @@ Expected: 17 sequences, 16 haplotypes, Hd = 0.993, 2 components among the R90K h
 
 ```bash
 python recombinacion_rdxA.py --msa data/originales/Alin_nucleotide_fig3Multiple_alignment.fa --template data/HPL.fasta \
-   --refs data/originales/rdxA_nucs_referencia_3011.fasta --ref-ids hpl,hpv,hpb,hpd --exclude 10303,10317,10311 --skip-codons 47,48
+   --refs data/originales/rdxA_nucs_referencia_3011.fasta --ref-ids hpl,hpv,hpb,hpd --exclude 10303,10317,10311
 ```
 
-Requires `phi_rdxA.py` in the same folder (to be added; not tested in this release).
+Requires `phi_rdxA.py` in the same folder. The original `phi_rdxA.py` was lost and was rewritten on 2026-12-21 from the method description. It reproduces 237 sites, 33 segregating sites and the maximum chi-square statistics (8.57, 9.60, 8.57) of the manuscript, but gives 16 informative sites (manuscript: 17), PHI = 0.385 (w=5) and 0.390 (w=10), and Rm = 5; see `results/recombinacion/salida_recombinacion_reconstruida.txt`. Permutation P values depend on the random-number stream and differ slightly.
 
 ### Step 6. Maximum-likelihood tree (IQ-TREE 2)
 
