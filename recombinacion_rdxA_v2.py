@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""recombinacion_rdxA.py - PHI-like test, four-gamete/R_m and Max-chi2 for the rdxA window (needs phi_rdxA.py in the same folder).
+"""recombinacion_rdxA_v2.py - (v2: igual que recombinacion_rdxA.py, y ademas guarda tablas y distribuciones de permutacion con --save) PHI-like test, four-gamete/R_m and Max-chi2 for the rdxA window (needs phi_rdxA.py in the same folder).
 python recombinacion_rdxA.py --msa Alin_nucleotide_fig3Multiple_alignment.fa --template rdxA_hpl_HPB8_592_CDS.fna \
    --refs rdxA_nucs_referencia_3011.fasta --ref-ids hpl,hpv,hpb,hpd --exclude 10303,10317,10311 --skip-codons 47,48
 """
@@ -27,16 +27,17 @@ def main():
     for x in ("msa", "template", "refs", "ref-ids"): ap.add_argument("--" + x, required=True)
     ap.add_argument("--exclude", default=""); ap.add_argument("--skip-codons", default="")
     ap.add_argument("--lo", type=int, default=133); ap.add_argument("--hi", type=int, default=438)
-    ap.add_argument("--perm", type=int, default=5000)
+    ap.add_argument("--perm", type=int, default=5000); ap.add_argument("--save", default="")
     a = ap.parse_args(); seqs = build(a); names = list(seqs)
     skip = {int(x) - 45 for x in a.skip_codons.split(",") if x}
-    cols = []
+    cols = []; pos = []
     for c in range((a.hi - a.lo + 1) // 3):
         cs = [seqs[n][3*c:3*c+3] for n in names]
         if c in skip or any("-" in x or x in STOPS for x in cs): continue
-        cols += ["".join(x[k] for x in cs) for k in range(3)]
-    seg = [c for c in cols if len(set(c)) > 1]
-    inf = [c for c in seg if sum(v >= 2 for v in collections.Counter(c).values()) >= 2]
+        cols += ["".join(x[k] for x in cs) for k in range(3)]; pos += [a.lo + 3*c + k for k in range(3)]
+    seg_i = [i for i, c in enumerate(cols) if len(set(c)) > 1]; seg = [cols[i] for i in seg_i]
+    inf_i = [i for i in seg_i if sum(v >= 2 for v in collections.Counter(cols[i]).values()) >= 2]; inf = [cols[i] for i in inf_i]
+    res = {"names": names, "inf_pos": [pos[i] for i in inf_i], "inf_alleles": [collections.Counter(cols[i]) for i in inf_i]}
     m = len(inf); M = np.zeros((m, m))
     for i in range(m):
         for j in range(i + 1, m): M[i, j] = M[j, i] = incompat_score(inf[i], inf[j])
@@ -44,16 +45,17 @@ def main():
     rng = random.Random(7)
     for w in (5, 10):
         f = lambda o: np.mean([M[o[x], o[y]] for x in range(m) for y in range(x+1, min(x+w+1, m))])
-        obs = f(list(range(m))); cnt = 0
+        obs = f(list(range(m))); cnt = 0; dist = []
         for _ in range(a.perm):
-            o = list(range(m)); rng.shuffle(o); cnt += f(o) <= obs
+            o = list(range(m)); rng.shuffle(o); v = f(o); dist.append(v); cnt += v <= obs
+        res[f"phi{w}"] = (obs, dist)
         print(f"PHI w={w}: Phi={obs:.3f} P={(cnt+1)/(a.perm+1):.3f}")
     bis = [c for c in seg if len(set(c)) == 2]
     iv = sorted([(i, j) for i in range(len(bis)) for j in range(i+1, len(bis)) if len(set(zip(bis[i], bis[j]))) == 4], key=lambda t: t[1])
     rm, last = 0, -1
     for x, y in iv:
         if x >= last: rm += 1; last = y
-    print(f"four-gamete incompatible pairs={len(iv)} R_m={rm}")
+    print(f"four-gamete incompatible pairs={len(iv)} of {len([c for c in inf if len(set(c))==2])*(len([c for c in inf if len(set(c))==2])-1)//2} pairs of biallelic informative sites; R_m={rm}")
     S = np.array([[ord(ch) for ch in c] for c in seg]).T; pairs = list(itertools.combinations(range(len(names)), 2))
     def maxchi(X, h):
         D = np.array([(X[i] != X[j]) for i, j in pairs]).astype(int)
@@ -65,6 +67,11 @@ def main():
         return best
     rs = np.random.default_rng(3)
     for h in (6, 8, 10):
-        obs = maxchi(S, h); cnt = sum(maxchi(S[:, rs.permutation(S.shape[1])], h) >= obs for _ in range(1000))
+        obs = maxchi(S, h); dm = [maxchi(S[:, rs.permutation(S.shape[1])], h) for _ in range(1000)]; cnt = sum(v >= obs for v in dm); res[f"maxchi{h}"] = (obs, dm)
         print(f"MaxChi2 h={h}: {obs:.2f} P={(cnt+1)/1001:.3f}")
+    if a.save:
+        import json
+        res["M"] = M.tolist(); res["Rm"] = rm; res["four_gamete_pairs"] = len(iv); res["n_bialelic_inf"] = len([c for c in inf if len(set(c)) == 2])
+        res["inf_alleles"] = [dict(x) for x in res["inf_alleles"]]
+        json.dump(res, open(a.save, "w"))
 main()
