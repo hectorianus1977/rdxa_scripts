@@ -109,4 +109,6 @@ python figura4_arbol_rdxA.py results/arbol/rdxA_79cod_17seq.contree results/arbo
 
 ## License
 
-*[Choose and add a LICENSE file, e.g. MIT for code and CC BY 4.0 for data]*
+- Code (`*.py`): MIT License, see `LICENSE`.
+- Data and results (`data/`, `results/`): CC BY 4.0, see `LICENSE-DATA.md`.
+- How to cite: see `CITATION.cff` (GitHub shows a "Cite this repository" button) and the Zenodo DOI once available.

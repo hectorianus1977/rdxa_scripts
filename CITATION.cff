@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it using the metadata below."
+type: software
+title: "rdxa_scripts: analysis scripts and data for partial rdxA sequences of Helicobacter pylori from Guerrero, Mexico"
+abstract: "Python scripts, input sequences and output tables used to analyse nucleotide diversity, differentiation, dN/dS, recombination, the maximum-likelihood tree and the haplotype network of a partial rdxA region of Helicobacter pylori isolates from Guerrero, Mexico."
+authors:
+  - family-names: "Vázquez López"
+    given-names: "Héctor Gilberto"
+    email: "hvazquezlopez@ciencias.unam.mx"
+  - family-names: "Alarcón-Millán"
+    given-names: "Judit"
+  - family-names: "Reyes-Rios"
+    given-names: "Roxana"
+  - family-names: "Román Román"
+    given-names: "Adolfo"
+  - family-names: "Beltrán Anaya"
+    given-names: "Fredy Omar"
+  - family-names: "Ramírez Peralta"
+    given-names: "Arturo"
+  - family-names: "Toribio Jiménez"
+    given-names: "Jeiry"
+repository-code: "https://github.com/hectorianus1977/rdxa_scripts"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-21"
+keywords:
+  - Helicobacter pylori
+  - rdxA
+  - metronidazole resistance
+  - nucleotide diversity
+  - recombination
+  - haplotype network
+# After the Zenodo archive exists, add the line:  doi: "10.5281/zenodo.XXXXXXX"
+# Code: MIT (LICENSE). Data and results: CC BY 4.0 (LICENSE-DATA.md).
