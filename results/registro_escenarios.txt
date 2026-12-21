@@ -1,0 +1,15 @@
+Python 3.14.8  script=analisis_escenarios_v2.py  boot=1000 perm=5000 seed=1
+
+$ /usr/local/bin/python3 /home/user/workspace/out/rdxa_scripts_pkg/analisis_escenarios_v2.py /home/user/workspace/out/rdxa_scripts_pkg/data/REFS_9.fasta /home/user/workspace/out/rdxa_scripts_pkg/data/HPL.fasta /home/user/workspace/out/rdxa_scripts_pkg/results/guerrero_ventana.fasta --refs-set pylori --gro-set filtered --tag A --boot 1000 --perm 5000 --seed 1
+Fst observado (estadistico de permutacion) = 0.0725; Fst reportado = 0.0732
+Replicas bootstrap con valor indefinido (p>=0.75 en Jukes-Cantor, o dS=0): {'dS_ref': 0, 'dN_ref': 0, 'w_ref': 0, 'dS_gro': 0, 'dN_gro': 0, 'w_gro': 0, 'dS_xy': 0, 'dN_xy': 0, 'w_xy': 0}
+
+
+$ /usr/local/bin/python3 /home/user/workspace/out/rdxa_scripts_pkg/analisis_escenarios_v2.py /home/user/workspace/out/rdxa_scripts_pkg/data/REFS_9.fasta /home/user/workspace/out/rdxa_scripts_pkg/data/HPL.fasta /home/user/workspace/out/rdxa_scripts_pkg/results/guerrero_ventana.fasta --refs-set pylori --gro-set all --tag B --boot 1000 --perm 5000 --seed 1
+Fst observado (estadistico de permutacion) = 0.0463; Fst reportado = 0.0518
+Replicas bootstrap con valor indefinido (p>=0.75 en Jukes-Cantor, o dS=0): {'dS_ref': 0, 'dN_ref': 0, 'w_ref': 0, 'dS_gro': 0, 'dN_gro': 0, 'w_gro': 0, 'dS_xy': 0, 'dN_xy': 0, 'w_xy': 0}
+
+
+$ /usr/local/bin/python3 /home/user/workspace/out/rdxa_scripts_pkg/analisis_escenarios_v2.py /home/user/workspace/out/rdxa_scripts_pkg/data/REFS_9.fasta /home/user/workspace/out/rdxa_scripts_pkg/data/HPL.fasta /home/user/workspace/out/rdxa_scripts_pkg/results/guerrero_ventana.fasta --refs-set all --gro-set all --tag C --boot 1000 --perm 5000 --seed 1
+Fst observado (estadistico de permutacion) = 0.2893; Fst reportado = 0.2846
+Replicas bootstrap con valor indefinido (p>=0.75 en Jukes-Cantor, o dS=0): {'dS_ref': 12, 'dN_ref': 0, 'w_ref': 12, 'dS_gro': 0, 'dN_gro': 0, 'w_gro': 0, 'dS_xy': 0, 'dN_xy': 0, 'w_xy': 0}

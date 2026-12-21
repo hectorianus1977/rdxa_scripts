@@ -1,0 +1,21 @@
+Statistic,C
+Sequences (reference / Guerrero),9 / 16
+Codons complete in all sequences / sites,42 / 126
+"Segregating sites, S",81
+  private to reference,55
+  private to Guerrero,2
+  shared polymorphic,24
+  fixed differences,0
+S in codons with amino acid change,69
+theta_W per site (pooled),0.1703
+pi reference [95% CI],0.3672 [0.3304-0.4040]
+pi Guerrero [95% CI],0.0530 [0.0403-0.0670]
+Dxy [95% CI],0.2937 [0.2641-0.3230]
+Da [95% CI],0.0836 [0.0711-0.0967]
+Hudson Fst [95% CI],0.2846 [0.2586-0.3108]
+Fst permutation P,0.0006
+"dS / dN / omega, reference",1.760 / 0.368 / 0.209
+"dS / dN / omega, Guerrero",0.186 / 0.028 / 0.151
+"dS / dN / omega, between populations",0.927 / 0.286 / 0.308
+omega between [95% CI],0.2256-0.4209
+Bootstrap replicates with undefined value (of 1000),dS_ref=12; w_ref=12
