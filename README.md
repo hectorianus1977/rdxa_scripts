@@ -12,6 +12,11 @@ Archived version of this repository: *[Zenodo DOI]*.
 | `ventana_guerrero_v2.py` | Complements the raw reverse reads, aligns them (Smith-Waterman, +2/-3/-4) to the hpl_HPB8_592 CDS and extracts the analysis window (codons 45--146, 306 nt) |
 | `analisis_escenarios_v2.py` | Population genetic statistics (pi, Dxy, Da, Hudson Fst, dS, dN, omega), bootstrap and permutation tests for one scenario |
 | `correr_escenarios_rdxA_v2.py` | Runs the window extraction and scenarios A, B and C, merges the tables and writes the appendix table |
+| `figura1_distancias_sitios_v2.py` | Figure 1: pairwise p-distances and segregating sites along the window (scenario A) |
+| `heatmap_variantes_rdxA.py` | Figure 2: amino-acid variant map of the 20 variable codons with average-linkage clustering |
+| `extraer_ventana79_rdxA_v2.py` | Writes the alignment of the 79 codons (237 nt) complete in all 17 sequences of scenario A |
+| `red_haplotipos_rdxA.py` | Figure 5: minimum spanning network of haplotypes and haplotype diversity |
+| `recombinacion_rdxA.py` | PHI-like, four-gamete (Rm) and maximum chi-square tests. Requires `phi_rdxA.py` (not yet in this release) |
 | `data/HPL.fasta` | CDS of hpl_HPB8_592 (numbering template and reference) |
 | `data/REFS_9.fasta` | KEGG reference CDSs: hpb, hpd, hpv, hhm, hsh, hail, hga, hgs (hpl is read from `HPL.fasta`) |
 | `data/guerrero_16_crudo.fasta` | Raw reverse reads of the 16 Guerrero isolates |
@@ -21,7 +26,7 @@ Scenarios: A (primary) four H. pylori references (hpb, hpd, hpl, hpv) and 13 qua
 
 ## Requirements
 
-- Python 3.12, NumPy 1.26.4, pandas 2.2.3, SciPy 1.13.1, Matplotlib 3.10.3
+- Python 3.12, NumPy 1.26.4, pandas 2.2.3, SciPy 1.13.1, Matplotlib 3.10.3, NetworkX (haplotype network)
 - MAFFT 7.505 and IQ-TREE 2.0.7 for the alignment and tree steps below
 
 ```bash
@@ -40,13 +45,47 @@ This calls `ventana_guerrero_v2.py` (orientation, mapping, window) and then `ana
 
 Expected key values (scenario A / B / C): Hudson Fst 0.0732 / 0.0518 / 0.2846; permutation P 0.0882 / 0.1590 / 0.0006; 12 of 1000 bootstrap replicates undefined for dS and omega of the reference group in scenario C only.
 
-### Step 2. Steps not included in this release yet
-
-Figure 1, amino-acid variant map, recombination tests, maximum-likelihood tree and haplotype network use the 79 codons (237 nt) complete in all 17 sequences of scenario A. Tree:
+### Step 2. Figure 1 and amino-acid variant map
 
 ```bash
-iqtree2 -s window79_17seq.fasta -m MFP -B 10000 -bnni --prefix results/rdxA_tree
+cd results/figuras
+python ../../figura1_distancias_sitios_v2.py ../../data/REFS_9.fasta ../../data/HPL.fasta ../../data/guerrero_16_crudo.fasta
+python ../../heatmap_variantes_rdxA.py ../../data/REFS_9.fasta ../../data/HPL.fasta ../../data/guerrero_16_crudo.fasta
 ```
+
+Isolates 10303, 10311 and 10317 are excluded by default (scenario A). Expected: 79 complete codons; 5 / 19 / 9 sites private to references / private to Guerrero / shared polymorphic; 20 variable codons.
+
+### Step 3. Alignment of the 79 complete codons
+
+```bash
+python extraer_ventana79_rdxA_v2.py data/REFS_9.fasta data/HPL.fasta data/guerrero_16_crudo.fasta --out results/rdxA_window_79codons_17seq.fasta
+```
+
+Prints the 0-based index of codon 90 among the 79 codons (36) and the isolates with a stop codon at codon 50 (10306 and 10313).
+
+### Step 4. Haplotype network
+
+```bash
+python red_haplotipos_rdxA.py --fasta results/rdxA_window_79codons_17seq.fasta --codon90-index 36 --q50 10306_exp,10313_exp --out results/red_haplotipos
+```
+
+Expected: 17 sequences, 16 haplotypes, Hd = 0.993, 2 components among the R90K haplotypes.
+
+### Step 5. Recombination tests
+
+```bash
+python recombinacion_rdxA.py --msa data/guerrero_16_crudo.fasta --template data/HPL.fasta --refs data/REFS_9.fasta --ref-ids hpl,hpv,hpb,hpd --exclude 10303_exp,10317_exp,10311_exp --skip-codons 47,48
+```
+
+Requires `phi_rdxA.py` in the same folder (to be added; not tested in this release).
+
+### Step 6. Maximum-likelihood tree (IQ-TREE 2)
+
+```bash
+iqtree2 -s results/rdxA_window_79codons_17seq.fasta -m MFP -B 10000 -bnni --prefix results/rdxA_tree
+```
+
+Model selection with ModelFinder (BIC), 10,000 ultrafast bootstrap replicates with NNI optimisation. The tree is drawn without an outgroup.
 
 ## Reproducibility
 
