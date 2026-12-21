@@ -20,6 +20,10 @@ Archived version of this repository: *[Zenodo DOI]*.
 | `data/HPL.fasta` | CDS of hpl_HPB8_592 (numbering template and reference) |
 | `data/REFS_9.fasta` | KEGG reference CDSs: hpb, hpd, hpv, hhm, hsh, hail, hga, hgs (hpl is read from `HPL.fasta`) |
 | `data/guerrero_16_crudo.fasta` | Raw reverse reads of the 16 Guerrero isolates |
+| `data/originales/rdxA_nucs_referencia_3011.fasta` | Original nine-reference file (hpv, hpb, hpd, hail, hgs, hsh, hga, hhm, hpl), used by the recombination script |
+| `data/originales/Alin_nucleotide_fig3Multiple_alignment.fa` | Original alignment of the 16 Guerrero reverse reads (ids `<isolate>\|rev`), used by the recombination script |
+| `data/originales/fragmentos_rdxA_sin_alinear_guerrero.fasta`, `seqs_guerrero031117.fasta` | Original raw reads: 13 isolates and isolates 10303, 10311 and 10317 (same sequences as `guerrero_16_crudo.fasta`) |
+| `data/originales/KEGG_rdxA_40_candidatos.fasta` | The 40 KEGG rdxA sequences from which the references were chosen |
 | `results/` | Output of the full run: tables A, B, C, merged table, window FASTA, run log |
 
 Scenarios: A (primary) four H. pylori references (hpb, hpd, hpl, hpv) and 13 quality-filtered isolates (10303, 10311 and 10317 excluded); B, same references and all 16 isolates; C, nine references (including non-pylori Helicobacter species) and all 16 isolates.
@@ -74,7 +78,8 @@ Expected: 17 sequences, 16 haplotypes, Hd = 0.993, 2 components among the R90K h
 ### Step 5. Recombination tests
 
 ```bash
-python recombinacion_rdxA.py --msa data/guerrero_16_crudo.fasta --template data/HPL.fasta --refs data/REFS_9.fasta --ref-ids hpl,hpv,hpb,hpd --exclude 10303_exp,10317_exp,10311_exp --skip-codons 47,48
+python recombinacion_rdxA.py --msa data/originales/Alin_nucleotide_fig3Multiple_alignment.fa --template data/HPL.fasta \
+   --refs data/originales/rdxA_nucs_referencia_3011.fasta --ref-ids hpl,hpv,hpb,hpd --exclude 10303,10317,10311 --skip-codons 47,48
 ```
 
 Requires `phi_rdxA.py` in the same folder (to be added; not tested in this release).
