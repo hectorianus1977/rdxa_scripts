@@ -19,6 +19,7 @@ Archived version of this repository: *[Zenodo DOI]*.
 | `recombinacion_rdxA_v2.py` | PHI-like, four-gamete (Rm) and maximum chi-square tests |
 | `phi_rdxA.py` | Helper functions of the recombination script (reconstructed; see Step 5) |
 | `figura3_recombinacion_rdxA.py` | Figure 3 from the saved recombination results |
+| `figura4_arbol_rdxA.py` | Figure 4: draws the IQ-TREE consensus tree (`results/arbol/rdxA_79cod_17seq.contree`) with R90K and Q50* annotations |
 | `data/HPL.fasta` | CDS of hpl_HPB8_592 (numbering template and reference) |
 | `data/REFS_9.fasta` | KEGG reference CDSs: hpb, hpd, hpv, hhm, hsh, hail, hga, hgs (hpl is read from `HPL.fasta`) |
 | `data/guerrero_16_crudo.fasta` | Raw reverse reads of the 16 Guerrero isolates |
@@ -94,7 +95,11 @@ python figura3_recombinacion_rdxA.py results/recombinacion/recomb_resultados.jso
 iqtree2 -s results/rdxA_window_79codons_17seq.fasta -m MFP -B 10000 -bnni --prefix results/rdxA_tree
 ```
 
-Model selection with ModelFinder (BIC), 10,000 ultrafast bootstrap replicates with NNI optimisation. The tree is drawn without an outgroup.
+Model selection with ModelFinder (BIC), 10,000 ultrafast bootstrap replicates with NNI optimisation. The tree is drawn without an outgroup. Figure 4 is drawn from the consensus tree file with:
+
+```bash
+python figura4_arbol_rdxA.py results/arbol/rdxA_79cod_17seq.contree results/arbol/Figure4_tree
+```
 
 ## Reproducibility
 
